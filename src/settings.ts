@@ -10,7 +10,7 @@ export interface DirectoryTemplateSettings {
 
 export const DEFAULT_SETTINGS: DirectoryTemplateSettings = {
 	templateRoot: 'Templates',
-	targetRoot: '/',
+	targetRoot: 'Projects',
 	showRibbonIcon: true
 };
 
