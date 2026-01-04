@@ -5,6 +5,7 @@ import { TemplateCopier } from './src/copier';
 
 export default class DirectoryTemplatesPlugin extends Plugin {
 	settings: DirectoryTemplateSettings;
+	private ribbonIconEl: HTMLElement | null = null;
 
 	async onload() {
 		await this.loadSettings();
@@ -16,6 +17,8 @@ export default class DirectoryTemplatesPlugin extends Plugin {
 			name: 'Create directory templates',
 			callback: () => this.initiateTemplateCreation(),
 		});
+
+		this.refreshRibbonIcon();
 	}
 
 	async loadSettings() {
@@ -24,6 +27,19 @@ export default class DirectoryTemplatesPlugin extends Plugin {
 
 	async saveSettings() {
 		await this.saveData(this.settings);
+	}
+
+	refreshRibbonIcon() {
+		this.ribbonIconEl?.remove();
+		this.ribbonIconEl = null;
+
+		if (!this.settings.showRibbonIcon) return;
+
+		this.ribbonIconEl = this.addRibbonIcon(
+			'folder-plus',
+			'Create directory template',
+			() => this.initiateTemplateCreation()
+		);
 	}
 
 	private async initiateTemplateCreation() {

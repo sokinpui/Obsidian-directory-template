@@ -4,11 +4,13 @@ import DirectoryTemplatesPlugin from '../main';
 export interface DirectoryTemplateSettings {
 	templateRoot: string;
 	targetRoot: string;
+	showRibbonIcon: boolean;
 }
 
 export const DEFAULT_SETTINGS: DirectoryTemplateSettings = {
 	templateRoot: 'Templates',
-	targetRoot: '/'
+	targetRoot: '/',
+	showRibbonIcon: true
 };
 
 export class DirectoryTemplateSettingTab extends PluginSettingTab {
@@ -43,6 +45,17 @@ export class DirectoryTemplateSettingTab extends PluginSettingTab {
 				.onChange(async (value) => {
 					this.plugin.settings.targetRoot = value;
 					await this.plugin.saveSettings();
+				}));
+
+		new Setting(containerEl)
+			.setName('Show ribbon icon')
+			.setDesc('Add a button to the left sidebar.')
+			.addToggle(toggle => toggle
+				.setValue(this.plugin.settings.showRibbonIcon)
+				.onChange(async (value) => {
+					this.plugin.settings.showRibbonIcon = value;
+					await this.plugin.saveSettings();
+					this.plugin.refreshRibbonIcon();
 				}));
 	}
 }
