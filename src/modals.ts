@@ -31,6 +31,7 @@ export class FolderNameModal extends Modal {
 
 	onOpen() {
 		const { contentEl } = this;
+
 		contentEl.createEl('h2', { text: 'New directory name' });
 
 		const input = new TextComponent(contentEl)
@@ -40,29 +41,35 @@ export class FolderNameModal extends Modal {
 		input.inputEl.style.width = '100%';
 		input.inputEl.focus();
 
-		const submitContainer = contentEl.createDiv();
-		submitContainer.style.marginTop = '1rem';
-		submitContainer.style.display = 'flex';
-		submitContainer.style.justifyContent = 'flex-end';
-
-		new ButtonComponent(submitContainer)
-			.setButtonText('Create')
-			.setCta()
-			.onClick(() => {
-				if (this.name.trim() === '') return;
-				this.close();
-				this.onSubmit(this.name.trim());
-			});
+		this.createSubmitButton(contentEl);
 
 		input.inputEl.addEventListener('keydown', (e) => {
-			if (e.key === 'Enter' && this.name.trim() !== '') {
-				this.close();
-				this.onSubmit(this.name.trim());
-			}
+			if (e.key !== 'Enter') return;
+			this.submit();
 		});
 	}
 
 	onClose() {
 		this.contentEl.empty();
+	}
+
+	private createSubmitButton(container: HTMLElement) {
+		const buttonContainer = container.createDiv();
+		buttonContainer.style.marginTop = '1rem';
+		buttonContainer.style.display = 'flex';
+		buttonContainer.style.justifyContent = 'flex-end';
+
+		new ButtonComponent(buttonContainer)
+			.setButtonText('Create')
+			.setCta()
+			.onClick(() => this.submit());
+	}
+
+	private submit() {
+		const trimmedName = this.name.trim();
+		if (!trimmedName) return;
+
+		this.close();
+		this.onSubmit(trimmedName);
 	}
 }
