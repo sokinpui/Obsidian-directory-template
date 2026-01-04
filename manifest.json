@@ -1,0 +1,10 @@
+{
+  "id": "directory-templates",
+  "name": "Directory Templates",
+  "version": "1.0.0",
+  "minAppVersion": "1.0.0",
+  "description": "Create directory structures from templates.",
+  "author": "Assistant",
+  "authorUrl": "",
+  "isDesktopOnly": false
+}
